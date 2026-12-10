@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politica de confidențialitate — SoareMâine</title>
+    <meta name="description" content="Politica de confidențialitate a aplicației Android SoareMâine (ro.soaremaine.app).">
+    <style>
+        :root {
+            --bg: #fffaf0;
+            --card: #ffffff;
+            --text: #1f2328;
+            --muted: #4b5563;
+            --accent: #e08a00;
+            --border: #f0e2c4;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #12100c;
+                --card: #1b1812;
+                --text: #f1ece2;
+                --muted: #c2b9a8;
+                --accent: #ffb43a;
+                --border: #3a3226;
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+        }
+        .container { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
+        h1 { color: var(--accent); font-size: 1.9rem; margin: 0 0 4px; }
+        h2 { font-size: 1.2rem; margin-top: 30px; border-left: 3px solid var(--accent); padding-left: 10px; }
+        p, li { color: var(--muted); }
+        a { color: var(--accent); }
+        code { font-size: 0.92em; }
+        .updated { color: var(--muted); font-size: 0.9rem; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
+        .lang { font-size: 0.95rem; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+        footer { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>SoareMâine — Politica de confidențialitate</h1>
+        <div class="updated">Ultima actualizare: 10 decembrie 2026</div>
+        <p class="lang"><a href="#en">English version below</a></p>
+    </header>
+
+    <p>Această politică se aplică aplicației Android <strong>SoareMâine</strong> (pachet <code>ro.soaremaine.app</code>), dezvoltată de Dan Poka. SoareMâine este o aplicație gratuită, necomercială, fără reclame, care estimează producția orară a panourilor fotovoltaice pentru prosumatorii din România.</p>
+
+    <div class="card">
+        <strong>Pe scurt:</strong> nu există cont și nici autentificare. Aplicația nu conține reclame, instrumente de analiză sau trackere. Configurația sistemului tău fotovoltaic rămâne pe telefon. Pentru prognoza meteo, aplicația trimite doar coordonatele <em>aproximative</em> ale zonei tale (rotunjite la o celulă de aproximativ 7–8 km), care nu sunt stocate pe niciun server.
+    </div>
+
+    <h2>1. Date stocate doar pe telefonul tău</h2>
+    <ul>
+        <li>locația aleasă (numele localității și coordonatele);</li>
+        <li>configurația acoperișului: puterea instalată, înclinația, orientarea, limita invertorului și capacitatea bateriei;</li>
+        <li>valorile de producție reală pe care le notezi pentru calibrare;</li>
+        <li>prognozele meteo descărcate (cache) și preferințele de notificări.</li>
+    </ul>
+    <p>Aceste date nu sunt trimise către noi și nu sunt incluse în backup-ul automat Android în cloud. Exportul JSON se face doar la cererea ta, într-un fișier pe care îl alegi tu.</p>
+
+    <h2>2. Date transmise prin internet</h2>
+    <ul>
+        <li><strong>Prognoza meteo (serverul SoareMâine).</strong> Înainte de trimitere, aplicația rotunjește coordonatele la centrul unei celule de grilă de aproximativ 7–8 km. Coordonatele rotunjite sunt trimise prin HTTPS către serverul nostru de cache (Cloudflare Workers). Serverul păstrează doar datele meteo pentru fiecare celulă de grilă. Nu stochează coordonatele primite, adresa IP sau alte date despre tine.</li>
+        <li><strong>Open-Meteo (sursă de rezervă).</strong> Dacă serverul nostru nu este disponibil, aplicația poate cere prognoza direct de la <a href="https://open-meteo.com/">Open-Meteo</a>, folosind aceleași coordonate rotunjite.</li>
+        <li><strong>Căutarea localității.</strong> Textul introdus în câmpul de căutare (de exemplu „Cluj”) este trimis către serviciul de geocodare Open-Meteo pentru a găsi localitatea.</li>
+    </ul>
+    <p>Ca orice conexiune la internet, aceste servicii văd tehnic adresa IP a telefonului. Cloudflare folosește adresa IP doar temporar, pentru livrarea cererii și pentru limitarea abuzurilor (rate limiting). Noi nu o stocăm. Consultă și <a href="https://www.cloudflare.com/privacypolicy/">politica Cloudflare</a> și <a href="https://open-meteo.com/en/terms">termenii Open-Meteo</a>.</p>
+
+    <h2>3. Permisiuni folosite</h2>
+    <ul>
+        <li><code>ACCESS_COARSE_LOCATION</code> (opțional): completează o singură dată coordonatele, atunci când apeși „Folosește locația curentă”. Aplicația nu urmărește locația în fundal. Poți alege în schimb o localitate din listă.</li>
+        <li><code>POST_NOTIFICATIONS</code> (opțional): pentru notificările de prognoză, care sunt generate local, pe telefon.</li>
+        <li><code>INTERNET</code> și <code>ACCESS_NETWORK_STATE</code>: pentru descărcarea prognozei meteo.</li>
+    </ul>
+
+    <h2>4. Partajare, vânzare și publicitate</h2>
+    <p>Nu vindem și nu partajăm date cu terți în scopuri publicitare sau de marketing. Aplicația nu conține reclame, SDK-uri de analiză sau trackere.</p>
+
+    <h2>5. Păstrarea și ștergerea datelor</h2>
+    <p>Pentru că nu păstrăm date personale pe server, nu există un profil de șters. Poți șterge oricând toate datele locale din Setări Android → Aplicații → SoareMâine → Stocare → Șterge datele, sau prin dezinstalarea aplicației.</p>
+
+    <h2>6. Drepturile tale (GDPR)</h2>
+    <p>Ai dreptul de acces, rectificare, ștergere și opoziție, precum și dreptul de a depune o plângere la ANSPDCP (<a href="https://www.dataprotection.ro/">dataprotection.ro</a>). Pentru orice întrebare, scrie-ne la adresa de mai jos.</p>
+
+    <h2>7. Copii</h2>
+    <p>Aplicația nu se adresează copiilor sub 13 ani și nu colectează cu bună știință date de la aceștia.</p>
+
+    <h2>8. Atribuire</h2>
+    <p>Date meteo: <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+
+    <h2>9. Modificări și contact</h2>
+    <p>Orice modificare a acestei politici va fi publicată pe această pagină, cu o dată de actualizare nouă.<br>
+    <strong>Email:</strong> pokaapps.dev@gmail.com<br>
+    <strong>Dezvoltator:</strong> Dan Poka</p>
+
+    <hr>
+
+    <section id="en" lang="en">
+        <h1>SoareMâine — Privacy Policy</h1>
+        <div class="updated">Last updated: December 10, 2026</div>
+
+        <p>This policy applies to the <strong>SoareMâine</strong> Android app (package <code>ro.soaremaine.app</code>), developed by Dan Poka. SoareMâine is a free, non-commercial, ad-free app that estimates hourly photovoltaic production for residential solar prosumers in Romania.</p>
+
+        <div class="card">
+            <strong>Summary:</strong> there are no accounts and no login. The app contains no ads, analytics or trackers. Your PV system setup stays on your phone. To get weather forecasts, the app only sends the <em>approximate</em> coordinates of your area (rounded to a grid cell of roughly 7–8 km), and these are not stored on any server.
+        </div>
+
+        <h2>1. Data stored only on your device</h2>
+        <ul>
+            <li>your chosen location (place name and coordinates);</li>
+            <li>roof setup: installed power, tilt, orientation, inverter limit and battery capacity;</li>
+            <li>the actual production values you log for calibration;</li>
+            <li>cached weather forecasts and your notification preferences.</li>
+        </ul>
+        <p>This data is never sent to us and is excluded from Android cloud backups. JSON export only happens when you ask for it, to a file you choose.</p>
+
+        <h2>2. Data sent over the internet</h2>
+        <ul>
+            <li><strong>Weather forecast (SoareMâine server).</strong> Before sending, the app rounds your coordinates to the centre of a grid cell of roughly 7–8 km. The rounded coordinates are sent over HTTPS to our caching server (Cloudflare Workers). The server keeps only weather data for each grid cell. It does not store the coordinates it receives, your IP address or any other data about you.</li>
+            <li><strong>Open-Meteo (fallback).</strong> If our server is unavailable, the app may request the forecast directly from <a href="https://open-meteo.com/">Open-Meteo</a>, using the same rounded coordinates.</li>
+            <li><strong>Place search.</strong> The text you type into the search field (e.g. "Cluj") is sent to the Open-Meteo geocoding service to find the place.</li>
+        </ul>
+        <p>Like any internet connection, these services technically see your device's IP address. Cloudflare uses it only briefly, to deliver the request and to limit abuse (rate limiting). We do not store it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> and the <a href="https://open-meteo.com/en/terms">Open-Meteo terms</a>.</p>
+
+        <h2>3. Permissions</h2>
+        <ul>
+            <li><code>ACCESS_COARSE_LOCATION</code> (optional): fills in your coordinates once, when you tap "Use current location". The app never tracks your location in the background. You can pick a place from the list instead.</li>
+            <li><code>POST_NOTIFICATIONS</code> (optional): for forecast notifications, which are generated locally on the device.</li>
+            <li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: to download weather forecasts.</li>
+        </ul>
+
+        <h2>4. Sharing, selling and advertising</h2>
+        <p>We do not sell data or share it with third parties for advertising or marketing. The app contains no ads, analytics SDKs or trackers.</p>
+
+        <h2>5. Retention and deletion</h2>
+        <p>Because we keep no personal data on a server, there is no profile to delete. You can erase all local data at any time via Android Settings → Apps → SoareMâine → Storage → Clear data, or by uninstalling the app.</p>
+
+        <h2>6. Your rights (GDPR)</h2>
+        <p>You have the right to access, rectification, erasure and objection, and the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (<a href="https://www.dataprotection.ro/">dataprotection.ro</a>). For any question, contact us at the address below.</p>
+
+        <h2>7. Children</h2>
+        <p>The app is not directed to children under 13 and does not knowingly collect data from them.</p>
+
+        <h2>8. Attribution</h2>
+        <p>Weather data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+
+        <h2>9. Changes and contact</h2>
+        <p>Any change to this policy will be published on this page with a new "last updated" date.<br>
+        <strong>Email:</strong> pokaapps.dev@gmail.com<br>
+        <strong>Developer:</strong> Dan Poka</p>
+    </section>
+
+    <footer>&copy; 2026 SoareMâine — aplicație gratuită și necomercială.</footer>
+</div>
+</body>
+</html>
